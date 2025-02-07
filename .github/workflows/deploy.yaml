@@ -70,16 +70,16 @@ jobs:
       #     echo "The Database Private IP is ${{ env.DATABASE_PRIVATE_IP }}"
       #     echo "The Database Instance ID is ${{ env.DATABASE_INSTANCE_ID }}"
 
-      # - name: Attach EBS Volume to Database EC2
-      #   env:
-      #     VOLUME_ID: ${{ secrets.EBS_VOLUME_ID }}
-      #   run: |
-      #     aws ec2 attach-volume \
-      #       --volume-id $VOLUME_ID \
-      #       --instance-id ${{ env.DATABASE_INSTANCE_ID }} \
-      #       --device /dev/sdf
+      - name: Attach EBS Volume to Database EC2
+        env:
+          VOLUME_ID: ${{ secrets.EBS_VOLUME_ID }}
+        run: |
+          aws ec2 attach-volume \
+            --volume-id $VOLUME_ID \
+            --instance-id ${{ env.DATABASE_INSTANCE_ID }} \
+            --device /dev/sdf
 
-      #     echo "Attached EBS Volume $VOLUME_ID to Database EC2"
+          echo "Attached EBS Volume $VOLUME_ID to Database EC2"
 
       # - name: Configure EBS Volume on Database EC2
       #   env:
